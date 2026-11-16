@@ -239,6 +239,8 @@ footer{background:var(--ink)}
 .mi p{margin:6px 0 0;color:var(--mute);font-size:14.5px;max-width:460px}
 .opt small{display:block;font-size:12.5px;line-height:1.45;opacity:.7;margin-top:4px;font-weight:400}
 @media(max-width:860px){.menu2{grid-template-columns:1fr;row-gap:44px}}
+.seec{display:block;margin-top:2px;font-size:12.5px;opacity:.7;text-decoration:underline;text-underline-offset:3px}
+.seec:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -274,7 +276,7 @@ footer{background:var(--ink)}
 <div class="pk3" id="pk3"></div>
 <p class="drone">Drone footage is flown weather and airspace permitting. Package prices are starting prices; final pricing is confirmed on your consultation call.</p>
 <div id="pkf" style="max-width:640px"></div></div></section>
-<section id="collections"><div class="wrap"><div class="head"><h2>Collections</h2><div class="note">Bundled add-ons: extra films and files, priced below buying them one by one. Heirloom includes a $300 credit toward any collection.</div></div>
+<section id="collections"><div class="wrap"><div class="head"><h2>Collections</h2><div class="note">Bundled add-ons: extra films and files, priced below buying them one by one. Signature includes a $100 credit and Heirloom a $300 credit toward any collection.</div></div>
 <div class="colls" id="colls"></div></div></section>
 <section class="addons" id="addons"><div class="wrap"><div class="head"><h2>Add-ons</h2><div class="note">Individual extras you can add to any package. Collections bundle several together for less.</div></div>
 <div class="menu2" id="tiles"></div></div></section>
@@ -347,11 +349,11 @@ const COL=[
 {id:'complete',name:'The Complete Collection',price:2200,items:['ceremony','speeches','firstlook','doc','raw','s8','hi8'],inc:['archive','story','analog'],tag:'All three collections, together.',feat:1}];
 const PKG=[
 {id:'Essentials',price:1975,film:'4–8',hrs:6},
-{id:'Signature',price:2350,film:'8–12',hrs:8,reel:1,pop:1},
+{id:'Signature',price:2350,film:'8–12',hrs:8,reel:1,pop:1,credit:100},
 {id:'Heirloom',price:2895,film:'12–18',hrs:10,reel:1,credit:300}];
 const listVal=c=>c.items.reduce((t,k)=>t+ITEM[k].price,0);
 const colVal=c=>c.inc?c.inc.reduce((t,i)=>t+listVal(COL.find(x=>x.id===i)),0):listVal(c);
-$('#pk3').innerHTML=PKG.map(p=>`<div class="pk${p.pop?' pop':''}">${p.pop?'<span class="tag">Most popular</span>':''}<h3>${p.id}</h3><div class="price"><span>Starting at</span><strong>${$m(p.price)}</strong></div><div class="hf"><small>Highlight film</small><b>${p.film} minutes</b></div><ul class="chk"><li>${p.hrs} hours of coverage</li><li>Drone footage &amp; multi-cam setup</li><li>Personalized website gallery</li>${p.reel?'<li>Social reel</li>':'<li class="off">Social reel available as an add-on</li>'}${p.credit?`<li>${$m(p.credit)} credit toward any collection</li>`:''}</ul><button class="btn ${p.pop?'primary':'dark'} pkb" data-pk="${p.id}">Inquire about the ${p.id}</button></div>`).join('');
+$('#pk3').innerHTML=PKG.map(p=>`<div class="pk${p.pop?' pop':''}">${p.pop?'<span class="tag">Most popular</span>':''}<h3>${p.id}</h3><div class="price"><span>Starting at</span><strong>${$m(p.price)}</strong></div><div class="hf"><small>Highlight film</small><b>${p.film} minutes</b></div><ul class="chk"><li>${p.hrs} hours of coverage</li><li>Drone footage &amp; multi-cam setup</li><li>Personalized website gallery</li>${p.reel?'<li>Social reel</li>':'<li class="off">Social reel available as an add-on</li>'}${p.credit?`<li>${$m(p.credit)} credit toward any collection<a class="seec" href="#collections">See collections below</a></li>`:''}</ul><button class="btn ${p.pop?'primary':'dark'} pkb" data-pk="${p.id}">Inquire about the ${p.id}</button></div>`).join('');
 $('#colls').innerHTML=COL.map(c=>{const lv=c.inc?c.inc.reduce((t,i)=>t+listVal(COL.find(x=>x.id===i)),0):listVal(c);
 return `<div class="coll${c.feat?' feat':''}"><h3>${c.name}</h3><div class="cp">${$m(c.price)}</div><p class="tg">${c.tag}</p><ul class="lst">${(c.inc?c.inc.map(i=>COL.find(x=>x.id===i).name):c.items.map(k=>ITEM[k].name)).map(x=>`<li>${x}</li>`).join('')}</ul><div class="svl">Individually ${$m(lv)}. Save ${$m(lv-c.price)}.</div>${c.note?`<small>${c.note}</small>`:''}</div>`}).join('');
 const row=k=>`<div class="mi"><div class="mt"><span class="nm">${ITEM[k].name}</span><span class="pr">${$m(ITEM[k].price)}${k==='hour'?' per hour':''}</span></div><p>${ITEM[k].d}</p></div>`;
@@ -381,7 +383,7 @@ function step(){renderEst();const pr=`<div class="prog">${bi+1} of 4</div>`;
 if(bi===0){bc.innerHTML=pr+`<div class="q">Which package fits your highlight film?</div><div class="opts">${PKG.map(p=>opt(`data-p="${p.id}" `,`<strong>${p.id}</strong> ${p.film} minute highlight film`,$m(p.price),bs.pkg===p.id,0,`${p.hrs} hours, drone &amp; multi-cam, personalized gallery${p.reel?', social reel':''}${p.credit?', '+$m(p.credit)+' collection credit':''}`)).join('')}</div>`;
 bc.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{bs.pkg=b.dataset.p;bi=1;step()});return}
 const p=PKG.find(x=>x.id===bs.pkg);
-if(bi===1){bc.innerHTML=pr+`<div class="q">Add a collection?</div><div class="hint">Bundled add-ons, priced below buying them one by one.${p.credit?' Your '+$m(p.credit)+' Heirloom credit applies to any collection.':''}</div><div class="opts">${COL.map(c=>opt(`data-c="${c.id}" `,`<strong>${c.name}</strong>`,$m(c.price),bs.cols.has(c.id),0,(c.inc?'Everything in the Archive, Story and Analog Memories Collections':c.items.map(k=>ITEM[k].name).join(', '))+'. Save '+$m(colVal(c)-c.price)+'.')).join('')}</div>${nav(1)}`;
+if(bi===1){bc.innerHTML=pr+`<div class="q">Add a collection?</div><div class="hint">Bundled add-ons, priced below buying them one by one.${p.credit?' Your '+$m(p.credit)+' '+p.id+' credit applies to any collection.':''}</div><div class="opts">${COL.map(c=>opt(`data-c="${c.id}" `,`<strong>${c.name}</strong>`,$m(c.price),bs.cols.has(c.id),0,(c.inc?'Everything in the Archive, Story and Analog Memories Collections':c.items.map(k=>ITEM[k].name).join(', '))+'. Save '+$m(colVal(c)-c.price)+'.')).join('')}</div>${nav(1)}`;
 bc.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c;if(bs.cols.has(id))bs.cols.delete(id);else{id==='complete'?bs.cols.clear():bs.cols.delete('complete');bs.cols.add(id)}step()});wireNav(1);return}
 if(bi===2){const cov=new Set();(bs.cols.has('complete')?['complete']:[...bs.cols]).forEach(id=>COL.find(c=>c.id===id).items.forEach(k=>cov.add(k)));
 bc.innerHTML=pr+`<div class="q">Anything to add on?</div><div class="opts">${['ceremony','speeches','firstlook','doc','raw','reel','second','s8','hi8'].map(k=>{const inc=k==='reel'&&p.reel,c=cov.has(k);return opt(`data-k="${k}" `,ITEM[k].name+(inc?' (in your package)':c?' (in your collection)':''),inc||c?'Included':$m(ITEM[k].price),bs.items.has(k)&&!inc&&!c,inc||c)}).join('')}<div class="step2"><span>Additional coverage hours <em>${$m(ITEM.hour.price)} each</em></span><span class="ctr"><button id="hm" aria-label="Fewer hours">−</button><b id="hv">${bs.hours}</b><button id="hp" aria-label="More hours">+</button></span></div></div>${nav(2)}`;
