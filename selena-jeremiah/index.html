@@ -110,6 +110,16 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 #dlb[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){.hero{height: min(760px, 100svh);min-height:440px}.hero .bg{background-size:contain;background-repeat:no-repeat;background-color:var(--ink)}.mid{padding-bottom:52px}#md{padding:48px 12px 20px}}
 @media(prefers-reduced-motion:reduce){#gate,.top,.mid{transition:none}}
+.meta{font-family:'Archivo',sans-serif;font-weight:400;letter-spacing:.2em;font-size:.8rem;color:var(--ivory)}
+.hero{container-type:size}
+.bgv iframe{width:max(100cqw,calc(100cqh / var(--r)));height:calc(max(100cqw,calc(100cqh / var(--r))) * var(--r))}
+@media(max-width:700px){
+.hero{height:100svh;min-height:440px}
+.hero .bg{background-size:cover;background-position:center}
+.hero::after{background:linear-gradient(0deg,rgba(22,29,17,.94),rgba(22,29,17,.36) 42%,rgba(22,29,17,.08) 68%,rgba(22,29,17,.35))}
+.mid h1{font-size:clamp(38px,10vw,64px)}
+.mid{padding-bottom:clamp(40px,8svh,80px)}
+}
 </style>
 </head>
 <body>
@@ -157,27 +167,28 @@ $('#g-sub').textContent=COUPLE.date||'';
 $('#names').textContent=COUPLE.names;$('#meta').textContent=COUPLE.meta.join('  ·  ');$('#meta').hidden=!COUPLE.meta.length;
 $('#note').textContent=COUPLE.note;if(!COUPLE.note)['h2','p','small'].forEach(t=>$(t,$('#note-sec')).hidden=true);
 const go=()=>{$('#gate').classList.add('gone');document.body.classList.add('go');setTimeout(()=>$('#gate')&&$('#gate').remove(),1400)};
-$('#enter').onclick=go;addEventListener('keydown',e=>{if(e.key==='Enter'&&!document.body.classList.contains('go'))go()});
+$('#enter').onclick=()=>{go();startBackdrop()};addEventListener('keydown',e=>{if(e.key==='Enter'&&!document.body.classList.contains('go')){go();startBackdrop()}});
 const hp=f=>f.h?'h='+f.h+'&':'';
 const thumb=(f,w,cb)=>fetch('https://vimeo.com/api/oembed.json?width='+w+'&url='+encodeURIComponent('https://vimeo.com/'+f.id+(f.h?'/'+f.h:''))).then(r=>r.json()).then(d=>cb(d.thumbnail_url)).catch(()=>{});
 const bgm=f=>`https://player.vimeo.com/video/${f.id}?${hp(f)}background=1&autoplay=1&muted=1&loop=1&autopause=0&app_id=58479`;
+function startBackdrop(){if(reduce||!live.length||$('#hbv iframe'))return;const f=F[live[0]], b=$('#hbv');b.innerHTML=`<iframe src="${bgm(f)}&playsinline=1" allow="autoplay; fullscreen" title="Decorative wedding footage" tabindex="-1" aria-hidden="true"></iframe>`;const frame=$('iframe',b);if(window.Vimeo){const p=new Vimeo.Player(frame);p.on('playing',()=>b.classList.add('on'));p.ready().then(()=>p.setMuted(true)).then(()=>p.play()).catch(()=>{});} }
 // hero backdrop
 if(live.length){const m=F[live[0]];$('#hero').style.setProperty('--r',m.r/100);
 thumb(m,1920,u=>$('#hbg').style.backgroundImage=`url("${u}")`);
-if(!reduce&&wide){$('#enter').addEventListener('click',()=>{if(document.querySelector('#hbv iframe'))return;$('#hbv').innerHTML=`<iframe src="${bgm(m)}" allow="autoplay" title=""></iframe>`;$('#hbv iframe').onload=()=>setTimeout(()=>$('#hbv').classList.add('on'),600)},{once:true})}}
+if(!reduce){$('#enter').addEventListener('click',startBackdrop,{once:true})}}
 else{$('#all').hidden=true}
 // Single-film gallery: no carousel.
 // player
 const md=$('#md'),mb=$('#mb'),nx=$('#nx');
 function open(i,all,tv){const f=F[i],n=live[live.indexOf(i)+1];
 mb.style.aspectRatio='4 / 3';mb.style.width='min(1100px, 100%, calc((100dvh - 100px) * 4 / 3))';
-$('#hbv').querySelector('iframe')?.remove();
+$('#hbv').classList.remove('on');$('#hbv').querySelector('iframe')?.remove();
 mb.innerHTML=`<iframe id="pf" src="https://player.vimeo.com/video/${f.id}?${hp(f)}badge=0&autoplay=1&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${f.title}"></iframe>`;
 nx.hidden=n===undefined;if(n!==undefined){nx.textContent='Up next: '+F[n].title;nx.onclick=()=>open(n,all)}
 if(all&&window.Vimeo)new Vimeo.Player($('#pf')).on('ended',()=>{n!==undefined?open(n,true):close()});
 md.hidden=false;document.body.style.overflow='hidden';
 if(tv&&md.requestFullscreen)md.requestFullscreen().catch(()=>{})}
-function close(){md.hidden=true;mb.innerHTML='';document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function close(){md.hidden=true;mb.innerHTML='';document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(document.body.classList.contains('go'))startBackdrop()}
 $('#mx').onclick=close;md.onclick=e=>{if(e.target===md)close()};
 $('#all').onclick=()=>open(live[0],false);
 // downloads
