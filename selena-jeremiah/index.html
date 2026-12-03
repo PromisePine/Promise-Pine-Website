@@ -139,7 +139,7 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 
 </div>
 
-<div class="wrap note" id="note-sec"><h2>A note from Matthew</h2><p id="note"></p><small>Matthew, Promise Pine</small><div class="acts3"><button class="pill" id="rv"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lbl">Leave a review</span></button><a class="pill" id="dlb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl">Download</span></a><button class="pill" id="shb"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg><span class="lbl">Share</span></button></div></div>
+<div class="wrap note" id="note-sec"><h2>A note from Matthew</h2><p id="note"></p><small>Matthew, Promise Pine</small><div class="acts3"><button class="pill" id="rv"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lbl">Leave a review</span></button><a class="pill" id="dlb" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl">Download</span></a><button class="pill" id="shb"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg><span class="lbl">Share</span></button></div></div>
 
 <footer><div>Filmed &amp; edited by Promise Pine · Colorado Springs, CO</div><a href="https://www.promisepine.com">promisepine.com</a></footer>
 
@@ -155,7 +155,7 @@ const COUPLE={
   meta:['June 25, 2026'],
   films:[{title:'Wedding film',id:'1252266272',h:'',r:75}],
   note:"Selena & Jeremiah, thank you so much for welcoming me into such a meaningful day in your lives and trusting me to capture and tell your story.\n\nYou two share such a beautiful and inspiring story, and I truly hope this film reflects that. Thank you also for the incredible grace and patience you've shown me while waiting for your wedding film. It has meant more to me than you know.\n\nI hope this film brings you back to the joy, the love, and the little moments that made your day so special. It was an honor to tell a little piece of your story.",
-  download:'' // Private download configuration pending; never commit the sharing URL.
+  download:'/selena-jeremiah/download' // Server-side redirect; sharing URL is stored in Cloudflare.
 };
 /* ========================================= */
 const $=(s,r=document)=>r.querySelector(s);
