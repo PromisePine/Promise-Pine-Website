@@ -120,7 +120,7 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 .mid h1{font-size:clamp(38px,10vw,64px)}
 .mid{padding-bottom:clamp(40px,8svh,80px)}
 }
-.collection{max-width:1120px;margin:auto;padding:72px 32px 0}.eyebrow{color:var(--sun);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}.collection h2{font-size:clamp(30px,5vw,48px);margin:10px 0 20px}.feature{aspect-ratio:4/3;max-width:850px;margin:0 auto 64px;position:relative;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center}.feature img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:.7}.feature button{z-index:1;position:relative;background:rgba(22,29,17,.85)}#extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.extra{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#26331D;text-align:left;padding:0;cursor:pointer}.extra:disabled{cursor:default}.extra img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}.extra strong{position:absolute;bottom:12px;left:14px;font:500 16px Archivo,sans-serif}.status{position:absolute;top:12px;right:12px;background:#161D11d9;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.sub{color:var(--mute)}@media(max-width:700px){#extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.collection{padding:48px 16px 0}.extra strong{font-size:13px}.status{font-size:9px}.feature{margin-bottom:40px}}@media(max-width:400px){#extras{grid-template-columns:1fr}}</style>
+.collection{max-width:1120px;margin:auto;padding:72px 32px 0}.eyebrow{color:var(--sun);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}.collection h2{font-size:clamp(30px,5vw,48px);margin:10px 0 20px}.feature{aspect-ratio:4/3;max-width:850px;margin:0 auto 64px;position:relative;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center}.feature img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:.7}.feature button{z-index:1;position:relative;background:rgba(22,29,17,.85)}#extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.extra{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#26331D;text-align:left;padding:0;cursor:pointer}.extra:disabled{cursor:default}.extra img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}.extra strong{position:absolute;bottom:12px;left:14px;font:500 16px Archivo,sans-serif}.status{position:absolute;top:12px;right:12px;background:#161D11d9;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.sub{color:var(--mute)}@media(max-width:700px){#extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.collection{padding:48px 16px 0}.extra strong{font-size:13px}.status{font-size:9px}.feature{margin-bottom:40px}}@media(max-width:400px){#extras{grid-template-columns:1fr}}.bgv{pointer-events:none}.bgv iframe{pointer-events:none}@media(max-width:760px),(prefers-reduced-motion:reduce){.bgv{display:none!important}}</style>
 </head>
 <body>
 
@@ -152,7 +152,7 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 /* ===== EDIT THIS BLOCK FOR EACH COUPLE ===== */
 const COUPLE={
  names:'Lauren & Cameron', date:'', meta:['To Jupiter and Back'],
- films:[{title:'Wedding film',embed:'https://player.mediadelivery.net/embed/834845/729e5b1e-faa3-42e9-89c1-7ffd55615511?autoplay=true&loop=false&muted=false&preload=true&responsive=true',photo:'Hero Shot.jpg',r:75},{title:'Documentary Cut',embed:'',photo:'Couple & Venue.jpg',r:56.25},{title:'Rehearsal Dinner Speeches',embed:'',photo:'Confetti Celebration.jpg',r:56.25},{title:'Ceremony Edit',embed:'',photo:'Ceremony.jpg',r:56.25},{title:'Speeches Edit',embed:'',photo:'Stylized Venue Shot.jpg',r:56.25},{title:'First Look Edit',embed:'',photo:'Emotional First Look.jpg',r:56.25}],
+ films:[{title:'Wedding film',embed:'https://player.mediadelivery.net/embed/834845/729e5b1e-faa3-42e9-89c1-7ffd55615511?autoplay=true&loop=false&muted=false&preload=true&responsive=true',photo:'Hero Shot.jpg',r:75},{title:'Documentary',embed:'',photo:'Couple & Venue.jpg',r:56.25},{title:'Rehearsal Speeches',embed:'',photo:'Confetti Celebration.jpg',r:56.25},{title:'Ceremony',embed:'',photo:'Ceremony.jpg',r:56.25},{title:'Speeches',embed:'',photo:'Stylized Venue Shot.jpg',r:56.25},{title:'First Look',embed:'',photo:'Emotional First Look.jpg',r:56.25}],
  note:"Lauren & Cameron, thank you for trusting me to capture the laughter, love and unforgettable moments of your wedding. I hope this film brings you right back to the people and memories that made your celebration so special.\n\nYour additional films are still in the works and will appear right here as they are completed. Thank you for your patience, and enjoy reliving your day!",
  download:'/lauren-cameron/download'
 };
@@ -168,7 +168,18 @@ $('#note').textContent=COUPLE.note;if(!COUPLE.note)['h2','p','small'].forEach(t=
 const go=()=>{$('#gate').classList.add('gone');document.body.classList.add('go');setTimeout(()=>$('#gate')&&$('#gate').remove(),1400)};
 $('#enter').onclick=()=>{go();startBackdrop()};addEventListener('keydown',e=>{if(e.key==='Enter'&&!document.body.classList.contains('go')){go();startBackdrop()}});
 const photo=f=>'photos/'+encodeURIComponent(f.photo);
-function startBackdrop(){}
+const desktop=matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+function stopBackdrop(){const bg=$('#hbv');bg.classList.remove('on');bg.querySelector('iframe')?.remove()}
+function startBackdrop(){
+ const bg=$('#hbv');
+ if(!desktop.matches||!F[0].embed||bg.querySelector('iframe')||!$('#md').hidden||document.hidden)return;
+ const u=new URL(F[0].embed);
+ for(const [k,v] of Object.entries({autoplay:'true',loop:'true',muted:'true',preload:'true',responsive:'true',controls:'false'}))u.searchParams.set(k,v);
+ const frame=document.createElement('iframe');frame.src=u.href;frame.title='Decorative wedding footage';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.setAttribute('allow','autoplay; encrypted-media');frame.addEventListener('load',()=>{if(frame.isConnected)bg.classList.add('on')},{once:true});bg.append(frame);
+}
+$('#hero').style.setProperty('--r',F[0].r/100);
+desktop.addEventListener('change',()=>{if(!desktop.matches)stopBackdrop();else if(document.body.classList.contains('go'))startBackdrop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBackdrop();else if(document.body.classList.contains('go'))startBackdrop()});
 $('#hbg').style.backgroundImage='url("'+photo(F[0])+'")';
 $('#all').textContent=F[0].embed?'Watch wedding film':'Wedding film · Coming soon';
 $('#all').disabled=!F[0].embed;
@@ -178,6 +189,7 @@ F.slice(1).forEach((f,j)=>{const card=document.createElement('button');card.clas
 const md=$('#md'),mb=$('#mb'),nx=$('#nx');
 function open(i,all,tv){const f=F[i],n=live[live.indexOf(i)+1];
 if(!f.embed)return;
+stopBackdrop();
 mb.style.aspectRatio='100 / '+f.r;mb.style.width='min(1100px, 100%, calc((100dvh - 100px) * '+100/f.r+'))';
 mb.innerHTML='<iframe src="'+f.embed+'" allow="accelerometer; gyroscope; autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="'+f.title+'"></iframe>';
 nx.hidden=n===undefined;if(n!==undefined){nx.textContent='Up next: '+F[n].title;nx.onclick=()=>open(n,false)}
