@@ -148,6 +148,7 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 <div id="md" hidden><button id="mx" aria-label="Close">&times;</button><div id="mb"></div><button class="pill" id="nx" hidden></button></div>
 
 
+<script src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js"></script>
 <script>
 /* ===== EDIT THIS BLOCK FOR EACH COUPLE ===== */
 const COUPLE={
@@ -175,7 +176,16 @@ function startBackdrop(){
  if(!desktop.matches||!F[0].embed||bg.querySelector('iframe')||!$('#md').hidden||document.hidden)return;
  const u=new URL(F[0].embed);
  for(const [k,v] of Object.entries({autoplay:'true',loop:'true',muted:'true',preload:'true',responsive:'true',controls:'false'}))u.searchParams.set(k,v);
- const frame=document.createElement('iframe');frame.src=u.href;frame.title='Decorative wedding footage';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.setAttribute('allow','autoplay; encrypted-media');frame.addEventListener('load',()=>{if(frame.isConnected)bg.classList.add('on')},{once:true});bg.append(frame);
+ const frame=document.createElement('iframe');frame.src=u.href;frame.title='Decorative wedding footage';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.setAttribute('allow','autoplay; encrypted-media');bg.append(frame);
+ if(window.playerjs){
+   const player=new playerjs.Player(frame);
+   const hide=()=>{if(frame.isConnected)bg.classList.remove('on')};
+   let last=-1;
+   player.on('timeupdate',data=>{const t=Number(data?.seconds);if(!frame.isConnected||!Number.isFinite(t))return;if(t>0.15&&t!==last)bg.classList.add('on');last=t});
+   player.on('pause',hide);
+   player.on('error',hide);
+   player.on('bufferstart',hide);
+ }
 }
 $('#hero').style.setProperty('--r',F[0].r/100);
 desktop.addEventListener('change',()=>{if(!desktop.matches)stopBackdrop();else if(document.body.classList.contains('go'))startBackdrop()});
