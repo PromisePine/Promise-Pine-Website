@@ -152,7 +152,7 @@ img.logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px so
 /* ===== EDIT THIS BLOCK FOR EACH COUPLE ===== */
 const COUPLE={
  names:'Lauren & Cameron', date:'', meta:['To Jupiter and Back'],
- films:[{title:'Wedding film',embed:'',photo:'Hero Shot.jpg',r:75},{title:'Documentary Cut',embed:'',photo:'Couple & Venue.jpg',r:56.25},{title:'Rehearsal Dinner Speeches',embed:'',photo:'Confetti Celebration.jpg',r:56.25},{title:'Ceremony Edit',embed:'',photo:'Ceremony.jpg',r:56.25},{title:'Speeches Edit',embed:'',photo:'Stylized Venue Shot.jpg',r:56.25},{title:'First Look Edit',embed:'',photo:'Emotional First Look.jpg',r:56.25}],
+ films:[{title:'Wedding film',embed:'https://player.mediadelivery.net/embed/834845/729e5b1e-faa3-42e9-89c1-7ffd55615511?autoplay=true&loop=false&muted=false&preload=true&responsive=true',photo:'Hero Shot.jpg',r:75},{title:'Documentary Cut',embed:'',photo:'Couple & Venue.jpg',r:56.25},{title:'Rehearsal Dinner Speeches',embed:'',photo:'Confetti Celebration.jpg',r:56.25},{title:'Ceremony Edit',embed:'',photo:'Ceremony.jpg',r:56.25},{title:'Speeches Edit',embed:'',photo:'Stylized Venue Shot.jpg',r:56.25},{title:'First Look Edit',embed:'',photo:'Emotional First Look.jpg',r:56.25}],
  note:"Lauren & Cameron, thank you for trusting me to capture the laughter, love and unforgettable moments of your wedding. I hope this film brings you right back to the people and memories that made your celebration so special.\n\nYour additional films are still in the works and will appear right here as they are completed. Thank you for your patience, and enjoy reliving your day!",
  download:'/lauren-cameron/download'
 };
@@ -179,7 +179,7 @@ const md=$('#md'),mb=$('#mb'),nx=$('#nx');
 function open(i,all,tv){const f=F[i],n=live[live.indexOf(i)+1];
 if(!f.embed)return;
 mb.style.aspectRatio='100 / '+f.r;mb.style.width='min(1100px, 100%, calc((100dvh - 100px) * '+100/f.r+'))';
-mb.innerHTML='<iframe src="'+f.embed+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="'+f.title+'"></iframe>';
+mb.innerHTML='<iframe src="'+f.embed+'" allow="accelerometer; gyroscope; autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="'+f.title+'"></iframe>';
 nx.hidden=n===undefined;if(n!==undefined){nx.textContent='Up next: '+F[n].title;nx.onclick=()=>open(n,false)}
 md.hidden=false;document.body.style.overflow='hidden';
 if(tv&&md.requestFullscreen)md.requestFullscreen().catch(()=>{})}
