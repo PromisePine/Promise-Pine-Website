@@ -105,3 +105,9 @@ https://:deployment.promise-pine-preview.pages.dev/*
 
 /Ayelen-quincea%C3%B1era/*
   X-Robots-Tag: noindex, nofollow
+
+/amanda-kyle
+  X-Robots-Tag: noindex, nofollow
+
+/amanda-kyle/*
+  X-Robots-Tag: noindex, nofollow
