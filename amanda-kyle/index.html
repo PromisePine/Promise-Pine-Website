@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/PP%20Favicon.png">
+<link rel="preload" as="image" href="/amanda-kyle/hero-poster.jpg" fetchpriority="high">
 <title>Amanda &amp; Kyle — A Promise Pine Film</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +21,7 @@ body:not(.go){overflow:hidden}h1,h2{font-family:Newsreader,serif;font-weight:500
 .begin{background:none;border:1px solid #8A6D3B;color:#26331D;padding:.9rem 2.4rem;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;cursor:pointer;transition:.4s;margin-top:2.5rem}.begin:hover{background:#8A6D3B;color:#F3EBDB}
 .rule{width:1px;height:64px;background:#8A6D3B;margin:2rem auto 0;opacity:.6}.fade{opacity:0;transform:translateY(14px);animation:up 1.4s ease forwards}.d1{animation-delay:.3s}.d2{animation-delay:.9s}.d3{animation-delay:1.5s}.d4{animation-delay:2.1s}@keyframes up{to{opacity:1;transform:none}}
 .hero{position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:480px;overflow:hidden;isolation:isolate}
-.hero-media{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 65% 20%,#566448 0%,#26331D 45%,#161D11 90%);z-index:-2;container-type:size}
+.hero-media{position:absolute;inset:0;overflow:hidden;background:url("/amanda-kyle/hero-poster.jpg") center center/cover no-repeat,radial-gradient(ellipse at 65% 20%,#566448 0%,#26331D 45%,#161D11 90%);z-index:-2;container-type:size}
 .bgv{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;pointer-events:none}.bgv.on{opacity:1}
 .bgv iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;width:max(100vw,calc(100vh * 16 / 9));height:calc(max(100vw,calc(100vh * 16 / 9)) * 9 / 16);width:max(100cqw,calc(100cqh * 16 / 9));height:calc(max(100cqw,calc(100cqh * 16 / 9)) * 9 / 16);transform:translate(-50%,-50%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(22,29,17,.95) 0%,rgba(22,29,17,.18) 48%,rgba(22,29,17,.4) 100%);pointer-events:none}
@@ -106,9 +107,11 @@ function startBackdrop(){
       player.on('playing',show);
       let last=-1;
       player.on('timeupdate',data=>{const t=Number(data?.seconds);if(Number.isFinite(t)&&t!==last&&t>0.15)show();last=t});
+      player.on('bufferstart',hide);
+      player.on('pause',hide);
       player.on('error',hide);
-    }catch(_){frame.addEventListener('load',show,{once:true})}
-  }else frame.addEventListener('load',show,{once:true});
+    }catch(_){hide()}
+  }
 }
 function syncMotion(){motion.hidden=!entered||reduced.matches;motion.textContent=paused?'Play background':'Pause background';if(paused||reduced.matches)stopBackdrop();else startBackdrop()}
 function enter(){
